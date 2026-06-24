@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan UASA Tahun 4</title>
+<style>
+body{font-family:'Poppins',sans-serif;margin:0;background:linear-gradient(135deg,#74ABE2,#5563DE);color:#333;}
+.container{max-width:1000px;margin:40px auto;background:#fff;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,0.2);overflow:hidden;}
+.header{background:linear-gradient(90deg,#5563DE,#74ABE2);color:#fff;padding:20px;text-align:center;}
+.header h2{margin:0;font-size:26px;}
+.form-section{padding:30px;}
+label{font-weight:bold;}
+input[type="text"],input[type="number"],select{border:1px solid #ccc;border-radius:5px;padding:8px;width:90%;margin:5px 0;font-size:14px;}
+table{width:100%;border-collapse:collapse;margin-top:20px;}
+th,td{border:1px solid #ddd;padding:10px;text-align:center;}
+th{background:#f0f0f0;color:#333;}
+.skill{font-weight:bold;text-align:left;}
+button{background:#5563DE;color:#fff;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;margin:10px 5px;transition:0.3s;}
+button:hover{background:#3742fa;}
+.progress-analysis{margin-top:30px;background:#f9f9ff;padding:20px;border-radius:10px;}
+.progress-analysis h3{text-align:center;color:#5563DE;}
+.arrow-up{color:green;font-weight:bold;}
+.arrow-down{color:red;font-weight:bold;}
+.arrow-same{color:gray;font-weight:bold;}
+#studentList{margin-top:40px;background:#eef2ff;padding:20px;border-radius:10px;}
+#studentList h3{text-align:center;color:#333;}
+#studentList table{background:#fff;border-radius:10px;overflow:hidden;}
+.footer{text-align:center;padding:15px;background:#5563DE;color:#fff;margin-top:30px;}
+.search-section{background:#f0f4ff;padding:20px;border-radius:10px;margin:20px 0;text-align:center;}
+.search-section input{width:60%;padding:8px;border-radius:5px;border:1px solid #ccc;}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h2>Laporan UASA Tahun 4</h2>
+<p>Analisis Kemajuan Akademik Pelajar</p>
+</div>
+
+<div class="form-section">
+<div style="display:flex;justify-content:space-between;">
+<div style="width:45%;">
+<label>Nama Pelajar:</label><br>
+<input type="text" id="studentName" placeholder="Masukkan nama pelajar">
+</div>
+<div style="width:25%;">
+<label>Kelas:</label><br>
+<input type="text" id="studentClass" placeholder="Masukkan kelas">
+</div>
+<div style="width:25%;">
+<label>Semester:</label><br>
+<input type="text" id="semester" placeholder="Contoh: 1 / 2">
+</div>
+</div>
+
+<table>
+<tr><th rowspan="2">Kemahiran Bahasa</th><th>Mid-Year TP</th><th>Year-End TP</th></tr>
+<tr><th>TP</th><th>TP</th></tr>
+<tr><td class="skill">Reading</td>
+<td><select id="midTP1"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td>
+<td><select id="endTP1"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td></tr>
+<tr><td class="skill">Writing</td>
+<td><select id="midTP2"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td>
+<td><select id="endTP2"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td></tr>
+<tr><td class="skill">Listening</td>
+<td><select id="midTP3"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td>
+<td><select id="endTP3"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td></tr>
+<tr><td class="skill">Speaking</td>
+<td><select id="midTP4"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td>
+<td><select id="endTP4"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></td></tr>
+</table>
+
+<table>
+<tr><th colspan="3">Markah Keseluruhan Ujian</th></tr>
+<tr><th>Jenis Penilaian</th><th>Markah</th><th>Gred</th></tr>
+<tr><td>Mid-Year Assessment</td>
+<td><input type="number" id="midMark" oninput="autoGrade('midMark','midGrade')"></td>
+<td><input type="text" id="midGrade" readonly></td></tr>
+<tr><td>Year-End Assessment</td>
+<td><input type="number" id="endMark" oninput="autoGrade('endMark','endGrade')"></td>
+<td><input type="text" id="endGrade" readonly></td></tr>
+</table>
+
+<div style="text-align:center;">
+<button type="button" onclick="compareProgress()">Bandingkan Kemajuan</button>
+<button type="button" onclick="saveStudent()">Simpan Pelajar</button>
+<button type="button" onclick="clearForm()">Tambah Pelajar Baru</button>
+</div>
+
+<div class="progress-analysis">
+<h3>Analisis Kemajuan</h3>
+<table>
+<tr><th>Aspek</th><th>Perbandingan</th><th>Status</th></tr>
+<tr><td>Reading TP</td><td id="compareTP1"></td><td id="statusTP1"></td></tr>
+<tr><td>Writing TP</td><td id="compareTP2"></td><td id="statusTP2"></td></tr>
+<tr><td>Listening TP</td><td id="compareTP3"></td><td id="statusTP3"></td></tr>
+<tr><td>Speaking TP</td><td id="compareTP4"></td><td id="statusTP4"></td></tr>
+<tr><td>Markah Keseluruhan</td><td id="compareOverall"></td><td id="statusOverall"></td></tr>
+</table>
+</div>
+</div>
+
+<div class="search-section">
+<h3>Semak Data Pelajar</h3>
+<input type="text" id="searchName" placeholder="Masukkan nama pelajar untuk semak">
+<button onclick="searchStudent()">Semak Data Pelajar</button>
+</div>
+
+<div id="studentList" style="display:none;">
+<h3>Senarai Pelajar Disimpan</h3>
+<table>
+<thead><tr><th>Nama</th><th>Kelas</th><th>Semester</th><th>Mid-Year Mark</th><th>Year-End Mark</th><th>Status</th></tr></thead>
+<tbody id="studentTableBody"></tbody>
+</table>
+</div>
+</div>
+
+<div class="footer">© 2026 Sistem Laporan UASA | Dibangunkan untuk guru Bahasa Melayu</div>
+
+<script>
+function autoGrade(markId, gradeId){
+let mark=parseFloat(document.getElementById(markId).value)||0;
+let grade="";
+if(mark>=82&&mark<=100){grade="A - Cemerlang";}
+else if(mark>=66&&mark<=81){grade="B - Kepujian";}
+else if(mark>=50&&mark<=65){grade="C - Baik";}
+else if(mark>=35&&mark<=49){grade="D - Memuaskan";}
+else if(mark>=20&&mark<=34){grade="E - Mencapai Tahap Minimum";}
+else if(mark<20&&mark>0){grade="F - Gagal";}
+else{grade="";}
+document.getElementById(gradeId).value=grade;
+}
+
+function compareProgress(){
+for(let i=1;i<=4;i++){
+let midTP=parseInt(document.getElementById("midTP"+i).value)||0;
+let endTP=parseInt(document.getElementById("endTP"+i).value)||0;
+let diff=endTP-midTP;
+let compareCell=document.getElementById("compareTP"+i);
+let statusCell=document.getElementById("statusTP"+i);
+compareCell.textContent=midTP+" → "+endTP;
+if(diff>0){statusCell.innerHTML='<span class="arrow-up">▲ Improved</span>';}
+else if(diff<0){statusCell.innerHTML='<span class="arrow-down">▼ Declined</span>';}
+else{statusCell.innerHTML='<span class="arrow-same">▬ Same</span>';}
+}
+let mid=parseFloat(document.getElementById("midMark").value)||0;
+let end=parseFloat(document.getElementById("endMark").value)||0;
+let diff=end-mid;
+let compareCell=document.getElementById("compareOverall");
+let statusCell=document.getElementById("statusOverall");
+compareCell.textContent=mid+" → "+end;
+if(diff>0){statusCell.innerHTML='<span class="arrow-up">▲ Improved</span>';}
+else if(diff<0){statusCell.innerHTML='<span class="arrow-down">▼ Declined</span>';}
+else{statusCell.innerHTML='<span class="arrow-same">▬ Same</span>';}
+}
+
+function saveStudent(){
+let name=document.getElementById("studentName").value.trim();
+let kelas=document.getElementById("studentClass").value.trim();
+let semester=document.getElementById("semester").value.trim();
+if(!name||!kelas||!semester){alert("Sila isi Nama, Kelas dan Semester.");return;}
+let data={name,kelas,semester,midMark:document.getElementById("midMark").value,endMark:document.getElementById("endMark").value};
+let students=JSON.parse(localStorage.getItem("students")||"[]");
+students.push(data);
+localStorage.setItem("students",JSON.stringify(students));
+alert("Data pelajar disimpan!");
+clearForm();
+}
+
+function displayStudents(filterName=""){
+let students=JSON.parse(localStorage.getItem("students")||"[]");
+let tbody=document.getElementById("studentTableBody");
+tbody.innerHTML="";
+students.filter(s=>s.name.toLowerCase().includes(filterName.toLowerCase())).forEach(s=>{
+let diff=(parseFloat(s.endMark)-parseFloat(s.midMark))||0;
+let status=diff>0?"▲ Improved":diff<0?"▼ Declined":"▬ Same";
+let row=document.createElement("tr");
+row.innerHTML=`<td>${s.name}</td><td>${s.kelas}</td><td>${s.semester}</td><td>${s.midMark}</td><td>${s.endMark}</td><td>${status}</td>`;
+tbody.appendChild(row);
+});
+}
+
+function searchStudent(){
+let name=document.getElementById("searchName").value.trim();
+if(!name){alert("Sila masukkan nama pelajar untuk disemak.");return;}
+displayStudents(name);
+document.getElementById("studentList").style.display="block";
+}
+
+function clearForm(){
+document.getElementById("studentName").value="";
+document.getElementById("studentClass").value="";
+document.getElementById("semester").value="";
+document.getElementById("midMark").value="";
+document.getElementById("midGrade").value="";
+document.getElementById("endMark").value="";
+document.getElementById("endGrade").value="";
+document.getElementById("compareOverall").textContent="";
+document.getElementById("statusOverall").textContent="";
+for(let i=1;i<=4;i++){
+document.getElementById("midTP"+i).value="";
+document.getElementById("endTP"+i).value="";
+document.getElementById("compareTP"+i).textContent="";
+document.getElementById("statusTP"+i).textContent="";
+}
+}
+</script>
+</body>
+</html>
